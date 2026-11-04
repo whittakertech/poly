@@ -1,13 +1,44 @@
 # frozen_string_literal: true
 
+# Type-safe INNER JOIN generation for polymorphic `belongs_to` associations.
+#
+# Including this module defines a `joins_<association>` class method for every
+# polymorphic `belongs_to` declared *before* the include.
+#
+#     class Status < ApplicationRecord
+#       belongs_to :resource, polymorphic: true
+#       include Poly::Joins
+#     end
+#
+#     Status.joins_resource(Account)
+#
+# The target model must declare the inverse association
+# (`has_many :statuses, as: :resource`), otherwise `Poly::PolymorphicJoinError`
+# is raised.
 module Poly::Joins
   extend ActiveSupport::Concern
+
+  # @!scope class
+  # @!method joins_resource(klass)
+  #   Generated for each polymorphic `belongs_to`; shown here for
+  #   `belongs_to :resource, polymorphic: true`.
+  #   Builds an INNER JOIN from this model to `klass`'s base class, matching
+  #   both the `_id` and `_type` columns.
+  #   @param klass [Class<ActiveRecord::Base>] the owning model to join to
+  #   @return [ActiveRecord::Relation]
+  #   @raise [Poly::PolymorphicJoinError] if `klass` is not an ActiveRecord
+  #     model or does not declare the inverse association
 
   included do
     define_polymorphic_joins!
   end
 
   class_methods do
+    # Defines `joins_<association>(klass)` for each polymorphic `belongs_to`.
+    # Runs automatically when the module is included; idempotent, so calling it
+    # again after declaring more associations only adds the missing methods.
+    #
+    # @return [void]
     def define_polymorphic_joins!
       reflect_on_all_associations(:belongs_to).each do |assoc|
         next unless assoc.options[:polymorphic]

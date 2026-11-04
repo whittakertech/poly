@@ -4,17 +4,7 @@ description: Type-safe joins, role identity, owner identity, and migration disci
 
 # Poly
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://media.whittakertech.com/brand/latest/Poly/logo/wordmark-dark.svg">
-  <img src="https://media.whittakertech.com/brand/latest/Poly/logo/wordmark.svg" alt="Poly" height="64">
-</picture>
-
-[![Gem Version](https://img.shields.io/gem/v/poly)](https://rubygems.org/gems/poly)
-[![CI](https://github.com/whittakertech/poly/actions/workflows/ci.yml/badge.svg)](https://github.com/whittakertech/poly/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/whittakertech/poly/blob/master/LICENSE)
-[![Docs](https://img.shields.io/badge/docs-poly.whittakertech.com-blue)](https://poly.whittakertech.com)
-
-## Overview
+## What Poly Does
 
 Rails' built-in polymorphic `belongs_to` gives you a `_type`/`_id` pair and
 little else — every join, every notion of "what role does this association
@@ -39,7 +29,7 @@ domain model stays yours.
 ## Mental Model
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[ActiveRecord Model]
     B[Polymorphic belongs_to]
     C[Role Column]
@@ -82,4 +72,4 @@ It provides structure only — everything else belongs to your application.
 
 ## API Reference
 
-Full YARD-generated API documentation is available at [/api/](/api/).
+Full YARD-generated API documentation is available in the [API Reference](./api/poly/).

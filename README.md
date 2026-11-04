@@ -32,7 +32,7 @@ Poly does **not** implement tenancy, policy, or business logic.
 ## Mental Model
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[ActiveRecord Model]
     B[Polymorphic belongs_to]
     C[Role Column]

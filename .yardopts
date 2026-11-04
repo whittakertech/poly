@@ -1,3 +1,8 @@
 --output-dir docs/api
+--plugin markdown
+--markup markdown
+--format markdown
+--title "Poly API Reference"
 lib/**/*.rb
-- README.md
+-
+README.md

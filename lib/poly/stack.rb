@@ -25,6 +25,21 @@ module Poly::Stack
   extend ActiveSupport::Concern
   include Poly::Role
 
+  # @!scope class
+  # @!method poly_stack(assoc_name, max_length: 64)
+  #   Declares the stack. `assoc_name` is the polymorphic `belongs_to` whose
+  #   `*_role` column discriminates independent stacks on the same table.
+  #   Applies `Poly::Role`, adds a `prime` scope, and installs the callbacks
+  #   that promote each new card to prime.
+  #   @param assoc_name [Symbol] the polymorphic association to stack under
+  #   @param max_length [Integer] maximum role length
+  #   @return [void]
+
+  # @!scope class
+  # @!method prime
+  #   Scope: the current prime (top of stack) card per resource and role.
+  #   @return [ActiveRecord::Relation]
+
   included do
     class_attribute :poly_stack_association, instance_accessor: false
   end
@@ -42,6 +57,8 @@ module Poly::Stack
       after_create  :poly_stack_chain_superseded
     end
 
+    # @return [Hash{Symbol=>Symbol}] the `:type`, `:id` and `:role` column
+    #   names derived from the declared association
     def poly_stack_columns
       assoc = poly_stack_association
       { type: :"#{assoc}_type", id: :"#{assoc}_id", role: :"#{assoc}_role" }
