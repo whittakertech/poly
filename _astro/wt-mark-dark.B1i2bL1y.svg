@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="256"
+   height="256"
+   viewBox="0 0 67.733334 67.733333"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="whittakertech-logo.svg"
+   inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showguides="true"
+     inkscape:zoom="0.94160318"
+     inkscape:cx="116.82204"
+     inkscape:cy="143.90351"
+     inkscape:window-width="1728"
+     inkscape:window-height="1084"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g2" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g2"
+       transform="matrix(1.2874815,0,0,1.2950367,-0.43108287,-16.391105)"
+       style="display:inline">
+      <path
+         style="font-weight:600;font-size:25.4px;font-family:Montserrat;-inkscape-font-specification:'Montserrat Semi-Bold';fill:#ffffff;fill-opacity:1;stroke-width:0.264583"
+         d="m 12.500278,40.487118 -5.8927999,-17.78 h 3.4289999 l 4.408629,13.520304 4.608371,-13.520304 h 3.048 l 4.498331,13.526066 4.544069,-13.526066 h 3.1496 l -4.781613,14.425915 -5.739282,0.0046 -3.279965,-9.78204 v 0 l -4.46174,13.131556 z"
+         id="text1"
+         inkscape:label="W"
+         aria-label="W"
+         sodipodi:nodetypes="ccccccccccccccc" />
+      <path
+         d="m 33.129948,54.91432 v -14.4272 l -4.734716,-0.002 1.111009,-3.352289 16.686185,2.9e-5 -1.111009,3.354289 -7.836669,-2.9e-5 v 14.4272 z"
+         id="text2"
+         style="font-weight:bold;font-size:25.4px;font-family:Montserrat;-inkscape-font-specification:'Montserrat Bold';fill:#14b8a6;fill-opacity:1;stroke-width:0.264583"
+         inkscape:label="T"
+         aria-label="T"
+         sodipodi:nodetypes="ccccccccc" />
+      <path
+         id="text7"
+         style="font-weight:600;font-size:25.4px;font-family:Montserrat;-inkscape-font-specification:'Montserrat Semi-Bold';fill:#99ece5;fill-opacity:1;stroke-width:0.264583"
+         d="m 23.772582,37.130848 v 0.01357 l 1.117431,3.340717 h 3.505218 l 1.111009,-3.352289 v -0.002 z"
+         inkscape:label="join" />
+    </g>
+    <rect
+       style="display:inline;fill:none;stroke:#ffffff;stroke-width:0.852949;stroke-linejoin:round;stroke-miterlimit:5.8;stroke-dasharray:none;stroke-opacity:1"
+       id="rect2"
+       width="60"
+       height="60"
+       x="3.8666666"
+       y="3.8666666"
+       ry="4"
+       rx="4"
+       inkscape:label="border" />
+  </g>
+</svg>
