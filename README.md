@@ -234,13 +234,18 @@ end
 - Normalization (`strip + downcase`)
 - Format validation (`/\A[a-z0-9_]+\z/`)
 - Length validation (`max_length:`, default `64`)
-- `for_role` scope
+- `for_role` scope (bound to the first `poly_role`) and `for_<assoc>_role` per association
 - Optional immutability
 
 ```ruby
 Tagging.for_role("  PRIMARY ")
 # => matches "primary"
+Tagging.for_taggable_role("  PRIMARY ") # same, named per association
 ```
+
+> [!NOTE]
+> A model declaring `poly_role` twice keeps `for_role` on the first association
+> and warns; use `for_<assoc>_role` there.
 
 > [!NOTE]
 > `immutable: true` prevents role changes after create.

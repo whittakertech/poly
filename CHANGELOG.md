@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-12
+
+### Added
+
+- `poly_role :assoc` now always defines a per-association scope
+  `for_<assoc>_role` (e.g. `for_taggable_role`), with the same strip + downcase
+  normalization as `for_role`.
+- `poly_role` accepts an `if:` option (a Symbol, Proc, or array of them, as
+  ActiveModel's own `if:`). When given, the presence, format and length
+  validations on `<assoc>_role` apply only when the condition holds, so a model
+  whose polymorphic owner is optional can carry a role on owned rows only
+  (`poly_role :owner, if: -> { owner_type.present? }`). Normalization, `for_role`
+  and `immutable:` are unchanged and still apply to every row. Without `if:`,
+  behaviour is exactly as in 1.3. Unknown options now raise `ArgumentError`
+  rather than being silently ignored.
+- Needed by Midas 0.6, whose ledger accounts are owned (role-scoped) or system
+  (role-less).
+
+### Changed
+
+- A second `poly_role` declaration on the same model no longer silently
+  rebinds `for_role`: it stays bound to the first declaration and a warning
+  names the model and both associations. Single-association models are
+  unaffected.
+
+### Fixed
+
+- `Poly::Joins` and `Poly::Owners` now use `polymorphic_name` for the type
+  string, as Rails does when it writes `<assoc>_type`. They hardcoded
+  `base_class.name`, so models overriding `polymorphic_name` (or setting
+  `store_full_class_name = false`) got empty joins and mismatched `owner_type`
+  stamps. Unchanged for models that don't override it.
+
 ## [1.3.0] - 2026-08-22
 
 ### Changed

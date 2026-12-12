@@ -87,7 +87,7 @@ of three ways depending on its type. Each form is sourced from a real
 ## Write-time stamping
 
 When resolution yields a persisted `ActiveRecord::Base`, `type_column` is set
-to `resolved.class.base_class.name` and `id_column` to `resolved.id`. For
+to `resolved.class.polymorphic_name` and `id_column` to `resolved.id`. For
 `Coin`, a resolved `Account` sets `owner_type` to `"Account"` and `owner_id`
 to the account's id. Sourced from the "assigns owner_type and owner_id before
 validation from owner proc" example:
@@ -194,3 +194,6 @@ Continue with [Stack](./stack) for a role-discriminated, prime-tracked audit
 trail on top of a polymorphic `belongs_to`.
 
 [Home](./) · Back to [Role](./role)
+
+> [!NOTE]
+> `polymorphic_name` is what Rails itself writes for a polymorphic type. It equals the base class name unless the owner model overrides `polymorphic_name` or sets `store_full_class_name = false`. Rows stamped earlier with a different string are not migrated.

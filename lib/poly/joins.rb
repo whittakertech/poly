@@ -66,7 +66,7 @@ module Poly::Joins
           joins(
             source.join(target)
                   .on(source["#{assoc_name}_id"].eq(target[:id])
-                    .and(source["#{assoc_name}_type"].eq(base_klass.name)))
+                    .and(source["#{assoc_name}_type"].eq(base_klass.polymorphic_name)))
                   .join_sources
           )
         end

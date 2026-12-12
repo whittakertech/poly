@@ -93,6 +93,22 @@ ActiveRecord::Schema.define do
     t.timestamps
   end
 
+  create_table :pairings do |t|
+    t.references :left, polymorphic: true, null: false
+    t.string :left_role, null: false
+    t.references :right, polymorphic: true, null: false
+    t.string :right_role, null: false
+    t.timestamps
+  end
+
+  # Nullable owner and role: exercises poly_role's `if:` option, where only
+  # some rows carry a role.
+  create_table :optional_taggings do |t|
+    t.references :taggable, polymorphic: true, null: true
+    t.string :taggable_role
+    t.timestamps
+  end
+
   create_table :coins do |t|
     t.references :ledger, null: false
     t.references :resource, polymorphic: true, null: false

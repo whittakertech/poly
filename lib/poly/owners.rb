@@ -77,7 +77,7 @@ module Poly::Owners
     elsif resolved.is_a?(ActiveRecord::Base)
       raise ArgumentError, 'owner must be persisted' unless resolved.persisted?
 
-      record.public_send(:"#{type_column}=", resolved.class.base_class.name)
+      record.public_send(:"#{type_column}=", resolved.class.polymorphic_name)
       record.public_send(:"#{id_column}=", resolved.id)
     else
       raise ArgumentError, "owner must resolve to an ActiveRecord::Base, got #{resolved.class}"

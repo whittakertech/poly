@@ -37,7 +37,7 @@ The generated `joins_<assoc>(klass)` method takes the **target** AR class
 returns an `ActiveRecord::Relation` with an `INNER JOIN` added on:
 
 ```
-source[:"#{assoc}_id"].eq(target[:id]).and(source[:"#{assoc}_type"].eq(base_klass.name))
+source[:"#{assoc}_id"].eq(target[:id]).and(source[:"#{assoc}_type"].eq(base_klass.polymorphic_name))
 ```
 
 Because it returns an `ActiveRecord::Relation`, the result is chainable with
@@ -160,3 +160,6 @@ Continue with [Role](./role) to give a polymorphic association semantic
 meaning via a normalized `role` column.
 
 [Home](./)
+
+> [!NOTE]
+> The `_type` predicate uses `base_klass.polymorphic_name`, the same value Rails writes to the type column. It equals the base class name unless the model overrides `polymorphic_name` or sets `store_full_class_name = false`. Rows stamped before this change by Poly on such models keep their old type string.

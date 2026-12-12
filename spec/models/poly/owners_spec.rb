@@ -148,4 +148,53 @@ RSpec.describe Poly::Owners do
       end.to raise_error(ArgumentError, /must declare belongs_to.*polymorphic/)
     end
   end
+
+  describe 'polymorphic_name' do
+    let(:owner_class) do
+      Class.new(ApplicationRecord) do
+        self.table_name = 'posts'
+
+        def self.polymorphic_name = 'LegacyOwnerAlias'
+      end
+    end
+    let(:owned_coin_class) do
+      Class.new(ApplicationRecord) do
+        self.table_name = 'coins'
+        attr_accessor :owner_source
+
+        belongs_to :ledger
+        belongs_to :resource, polymorphic: true
+        belongs_to :owner, polymorphic: true, optional: true
+
+        include Poly::Owners
+
+        poly_owner :resource, owner: -> { owner_source }
+      end
+    end
+
+    before do
+      stub_const('LegacyOwner', owner_class)
+      stub_const('LegacyOwnerAlias', owner_class)
+      stub_const('OwnedCoin', owned_coin_class)
+    end
+
+    it 'stamps owner_type with the owner polymorphic_name and round-trips through belongs_to' do
+      owner = LegacyOwner.create!(title: 'o')
+      coin = OwnedCoin.new(ledger: create(:ledger), resource: create(:post), resource_role: 'primary',
+                           owner_source: owner)
+      coin.save!
+
+      expect([coin.owner_type, coin.owner_id]).to eq(['LegacyOwnerAlias', owner.id])
+      expect(OwnedCoin.find(coin.id).owner).to eq(owner)
+    end
+
+    it 'stamps the base class type for an STI subclass owner' do
+      stub_const('StiOwner', Class.new(ApplicationRecord) { self.table_name = 'posts' })
+      stub_const('StiOwnerChild', Class.new(StiOwner))
+      coin = build(:coin)
+      described_class.apply_owner(coin, StiOwnerChild.create!(title: 's'), :owner_type, :owner_id)
+
+      expect(coin.owner_type).to eq('StiOwner')
+    end
+  end
 end

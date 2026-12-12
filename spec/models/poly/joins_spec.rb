@@ -102,4 +102,43 @@ RSpec.describe Poly::Joins do
       expect(results).to contain_exactly(comment1, comment2)
     end
   end
+
+  describe 'polymorphic_name' do
+    it 'matches the type string Rails writes when polymorphic_name is overridden' do
+      stub_const('LegacyThing', Class.new(ApplicationRecord) do
+        self.table_name = 'posts'
+        has_many :comments, as: :commentable
+
+        def self.polymorphic_name = 'LegacyThingAlias'
+      end)
+      thing = LegacyThing.create!(title: 'legacy')
+      comment = Comment.create!(commentable: thing, body: 'hi')
+
+      expect(comment.commentable_type).to eq('LegacyThingAlias')
+      expect(Comment.joins_commentable(LegacyThing)).to contain_exactly(comment)
+    end
+
+    it 'matches the demodulized type when store_full_class_name is false' do
+      stub_const('Legacy::Widget', Class.new(ApplicationRecord) do
+        self.table_name = 'posts'
+        self.store_full_class_name = false
+        has_many :comments, as: :commentable
+      end)
+      widget = Legacy::Widget.create!(title: 'w')
+      comment = Comment.create!(commentable: widget, body: 'hi')
+
+      expect(comment.commentable_type).to eq('Widget')
+      expect(Comment.joins_commentable(Legacy::Widget)).to contain_exactly(comment)
+    end
+
+    it 'keeps resolving STI subclasses to the base class type' do
+      stub_const('StiBase', Class.new(ApplicationRecord) do
+        self.table_name = 'posts'
+        has_many :comments, as: :commentable
+      end)
+      stub_const('StiChild', Class.new(StiBase))
+
+      expect(Comment.joins_commentable(StiChild).to_sql).to include("commentable_type\" = 'StiBase'")
+    end
+  end
 end

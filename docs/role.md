@@ -29,7 +29,7 @@ schema's `taggings` table (`spec/spec_helper.rb`), which has a non-null
 ## Signature
 
 ```ruby
-poly_role(assoc_name, max_length: 64, immutable: false)
+poly_role(assoc_name, max_length: 64, immutable: false, if: nil)
 ```
 
 - `assoc_name` — the polymorphic association the role column belongs to
@@ -39,6 +39,9 @@ poly_role(assoc_name, max_length: 64, immutable: false)
 - `immutable:` — when `true`, adds an `on: :update` validation that rejects
   changing the role column on an existing record. Defaults to `false`. See
   "Immutability" below.
+- `if:` — a condition (Symbol, Proc, or array of them, in the forms
+  ActiveModel's `if:` accepts) gating the presence, format and length
+  validations. Omitted, they always apply. See "Conditional roles" below.
 
 ## Normalization
 
@@ -93,6 +96,25 @@ Because the input is normalized the same way the column is, `for_role`
 matches regardless of the case or surrounding whitespace of the value passed
 in.
 
+### `for_<assoc>_role` and multiple declarations
+
+`poly_role :assoc` always defines `for_<assoc>_role` (for example
+`for_taggable_role`), with the same normalization. `for_role` is bound to the
+**first** `poly_role` declaration on a model, so single-association models
+behave exactly as before.
+
+A model that declares `poly_role` for a second association keeps `for_role`
+bound to the first one and emits a warning at declaration time. Use the
+per-association scopes there:
+
+```ruby
+poly_role :left
+poly_role :right # warns: for_role stays bound to :left
+
+Pairing.for_left_role('x')  # left_role = 'x'
+Pairing.for_right_role('x') # right_role = 'x'
+```
+
 ## Immutability
 
 Passing `immutable: true` adds a validation that only runs `on: :update`,
@@ -115,6 +137,31 @@ tagging.valid? # => false
 
 Note that this only fires on `update` — the role can still be set freely at
 `create` time.
+
+## Conditional roles
+
+When only some rows carry a role — typically because the polymorphic
+association is optional — pass `if:`. The presence, format and length
+validations then apply only when the condition holds:
+
+```ruby
+class Account < ApplicationRecord
+  belongs_to :owner, polymorphic: true, optional: true
+  include Poly::Role
+
+  # Owned accounts need a role; system accounts (no owner) carry none.
+  poly_role :owner, if: -> { owner_type.present? }
+end
+
+Account.new(owner: customer).valid?        # => false (role required)
+Account.new(owner: customer, owner_role: 'gift_card').valid? # => true
+Account.new.valid?                         # => true (no owner, no role)
+```
+
+Only the three validations are conditional. Normalization (strip + downcase,
+blank to `nil`), `for_role` and `immutable:` behave the same whether or not
+`if:` is given. Without `if:`, `poly_role` behaves exactly as in 1.3. Any
+option other than `if:` raises `ArgumentError`.
 
 ## Working example
 
